@@ -355,6 +355,24 @@
     footer{border-top:1px solid var(--line-night);padding:26px 0;font-size:13.5px;color:var(--on-night-muted)}
     footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
+    /* ---------- email chooser ---------- */
+    .mailbox{position:fixed;z-index:300;width:300px;padding:10px;border-radius:20px;background:rgba(17,24,20,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(233,180,106,.22);box-shadow:0 30px 80px -20px rgba(0,0,0,.7);color:var(--on-night);opacity:0;transform:translateY(8px) scale(.97);transform-origin:var(--ox,50%) var(--oy,0);transition:opacity .25s var(--ease),transform .4s var(--ease);pointer-events:none}
+    .mailbox.is-open{opacity:1;transform:none;pointer-events:auto}
+    .mailbox[hidden]{display:none}
+    .mb-head{padding:10px 12px 12px;border-bottom:1px solid var(--line-night);margin-bottom:6px}
+    .mb-head small{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--green-bright);margin-bottom:8px}
+    .mb-head span{font-size:14.5px;word-break:break-all;user-select:all;-webkit-user-select:all}
+    .mb-item{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:0;background:transparent;color:var(--on-night);font:500 14.5px/1.2 var(--sans);text-align:left;cursor:pointer;transition:background .25s}
+    .mb-item:hover,.mb-item:focus-visible{background:rgba(239,234,223,.08)}
+    .mb-item svg{flex:none;color:var(--amber)}
+    .mb-item .mb-note{margin-left:auto;font:500 11px/1 var(--mono);color:var(--on-night-muted)}
+    .mb-item.is-done .mb-note{color:var(--green-bright)}
+    .mb-scrim{position:fixed;inset:0;z-index:299;background:rgba(5,8,6,.45);opacity:0;transition:opacity .3s;pointer-events:none}
+    .mb-scrim.is-open{opacity:1;pointer-events:auto}
+    @media (max-width:640px){
+      .mailbox{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;transform:translateY(24px);transform-origin:50% 100%}
+    }
+
     /* ---------- reveal on scroll (headings and blocks) ---------- */
     .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.2s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
     .js [data-reveal].in{opacity:1;transform:none}
@@ -381,6 +399,8 @@
       .menu-btn{display:block}
       .nav-panel{position:fixed;inset:0;z-index:-1;background:var(--night);display:flex;flex-direction:column;justify-content:center;padding:100px var(--gutter) 40px;clip-path:circle(0 at calc(100% - 44px) 38px);transition:clip-path .8s var(--ease);visibility:hidden}
       .nav.is-open .nav-panel{clip-path:circle(150% at calc(100% - 44px) 38px);visibility:visible}
+      .nav.is-open{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent;border-color:transparent;transform:none}
+      .nav-panel{height:100vh;height:100lvh}
       .nav-panel .nav-links{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
       .nav-panel .nav-links a{font:400 2.6rem/1.1 var(--serif);padding:8px 0;background:none;color:var(--on-night)}
       .nav-panel .nav-cta{display:inline-flex;margin-top:32px;height:54px;padding:0 24px;font-size:15px}
@@ -478,7 +498,7 @@
             <a class="btn btn--light" href="#work">See my work
               <span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </a>
-            <a class="btn btn--ghost" href="mailto:benmishalben@gmail.com">Email me
+            <a class="btn btn--ghost" href="mailto:benmishalben@gmail.com" data-email="benmishalben@gmail.com" aria-haspopup="dialog">Email me
               <span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </a>
           </div>
@@ -724,7 +744,7 @@
         </div>
         <div class="r-foot" data-reveal>
           <p>Supervising in these areas? <em>I'd value a conversation.</em></p>
-          <a class="btn btn--light" href="mailto:benmishalben@gmail.com?subject=PhD%20opportunity">Discuss a PhD project
+          <a class="btn btn--light" href="mailto:benmishalben@gmail.com?subject=PhD%20opportunity" data-email="benmishalben@gmail.com" data-subject="PhD opportunity" aria-haspopup="dialog">Discuss a PhD project
             <span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
         </div>
@@ -800,7 +820,7 @@
         <h2 class="contact-title" id="contact-title" data-split>Have a hard question in <em>your data?</em></h2>
         <p class="contact-lead" data-reveal>I'm open to data, BI, ESG and AI governance roles, consulting work and PhD opportunities. I can start immediately and I'm happy to relocate for the right role.</p>
         <div class="contact-actions" data-reveal style="--d:120">
-          <a class="btn btn--light" href="mailto:benmishalben@gmail.com">benmishalben@gmail.com
+          <a class="btn btn--light" href="mailto:benmishalben@gmail.com" data-email="benmishalben@gmail.com" aria-haspopup="dialog">benmishalben@gmail.com
             <span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
           <a class="btn btn--ghost" href="https://www.linkedin.com/in/ben-mishal-b-s-2bb928169/" target="_blank" rel="noopener">Connect on LinkedIn
@@ -822,6 +842,19 @@
       </footer>
     </section>
   </main>
+
+  <div class="mb-scrim" id="mb-scrim" aria-hidden="true"></div>
+  <div class="mailbox" id="mailbox" role="dialog" aria-modal="false" aria-labelledby="mb-title" hidden>
+    <div class="mb-head"><small id="mb-title">Send an email</small><span>benmishalben@gmail.com</span></div>
+    <a class="mb-item" data-mail="gmail" target="_blank" rel="noopener" href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write in Gmail</a>
+    <a class="mb-item" data-mail="outlook" target="_blank" rel="noopener" href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/></svg>Write in Outlook</a>
+    <a class="mb-item" data-mail="app" href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12l16-7-6 16-3-7-7-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Open my mail app</a>
+    <button class="mb-item" type="button" data-mail="copy">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6.5A2.5 2.5 0 0013.5 4h-7A2.5 2.5 0 004 6.5v7A2.5 2.5 0 006.5 16H8" stroke="currentColor" stroke-width="1.6"/></svg>Copy email address<span class="mb-note" aria-live="polite"></span></button>
+  </div>
 
   <script>
   (() => {
@@ -964,6 +997,87 @@
         });
       });
     }
+
+    /* email chooser: mailto does nothing without a mail app, so offer Gmail, Outlook, app or copy */
+    const box = document.getElementById('mailbox');
+    const scrim = document.getElementById('mb-scrim');
+    let opener = null, closeTimer;
+    const copyNote = box.querySelector('[data-mail="copy"] .mb-note');
+    const closeBox = (refocus = true) => {
+      if (!opener) return;
+      box.classList.remove('is-open'); scrim.classList.remove('is-open');
+      opener.setAttribute('aria-expanded', 'false');
+      const o = opener; opener = null;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => { box.hidden = true; }, 300);
+      if (refocus) o.focus();
+    };
+    const openBox = btn => {
+      const to = btn.dataset.email, su = btn.dataset.subject || '';
+      const q = encodeURIComponent;
+      box.querySelector('[data-mail="gmail"]').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${q(to)}${su ? '&su=' + q(su) : ''}`;
+      box.querySelector('[data-mail="outlook"]').href = `https://outlook.live.com/mail/0/deeplink/compose?to=${q(to)}${su ? '&subject=' + q(su) : ''}`;
+      box.querySelector('[data-mail="app"]').href = `mailto:${to}${su ? '?subject=' + q(su) : ''}`;
+      box.querySelector('.mb-head span').textContent = to;
+      copyNote.textContent = ''; box.querySelector('[data-mail="copy"]').classList.remove('is-done');
+      clearTimeout(closeTimer);
+      box.hidden = false;
+      if (innerWidth > 640) {
+        const r = btn.getBoundingClientRect(), bw = 300, bh = box.offsetHeight || 260;
+        const left = Math.min(Math.max(12, r.left + r.width / 2 - bw / 2), innerWidth - bw - 12);
+        const below = r.bottom + 10 + bh < innerHeight;
+        box.style.left = left + 'px';
+        box.style.top = (below ? r.bottom + 10 : r.top - bh - 10) + 'px';
+        box.style.setProperty('--ox', (r.left + r.width / 2 - left) + 'px');
+        box.style.setProperty('--oy', below ? '0' : '100%');
+      } else { box.style.left = ''; box.style.top = ''; scrim.classList.add('is-open'); }
+      opener = btn; btn.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => {
+        if (opener !== btn) return;
+        box.classList.add('is-open');
+        box.querySelector('.mb-item').focus({ preventScroll: true });
+      });
+    };
+    document.querySelectorAll('[data-email]').forEach(btn => {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        if (opener === btn) closeBox(); else { if (opener) closeBox(false); openBox(btn); }
+      });
+    });
+    box.addEventListener('click', async e => {
+      const item = e.target.closest('[data-mail]'); if (!item) return;
+      if (item.dataset.mail === 'copy') {
+        const addr = box.querySelector('.mb-head span').textContent;
+        let ok = false;
+        try { await navigator.clipboard.writeText(addr); ok = true; } catch (_) {
+          const t = document.createElement('textarea'); t.value = addr; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (_) {} t.remove();
+        }
+        item.classList.toggle('is-done', ok);
+        if (ok) { copyNote.textContent = 'Copied ✓'; setTimeout(() => closeBox(), 1100); }
+        else {
+          copyNote.textContent = 'Press ⌘C / Ctrl+C';
+          const range = document.createRange(); range.selectNodeContents(box.querySelector('.mb-head span'));
+          const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        }
+        return;
+      }
+      setTimeout(() => closeBox(false), 50);
+    });
+    scrim.addEventListener('click', () => closeBox());
+    document.addEventListener('pointerdown', e => { if (opener && !box.contains(e.target) && !opener.contains(e.target)) closeBox(false); });
+    addEventListener('keydown', e => {
+      if (!opener) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeBox(); }
+      if (e.key === 'Tab') {
+        const items = [...box.querySelectorAll('.mb-item')];
+        const i = items.indexOf(document.activeElement);
+        if (e.shiftKey && i === 0) { e.preventDefault(); items[items.length - 1].focus(); }
+        else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+      }
+    });
+    addEventListener('scroll', () => { if (opener && innerWidth > 640) closeBox(false); }, { passive: true });
 
     /* hero flow field: data streams drifting through the dark */
     const canvas = document.getElementById('flow');
